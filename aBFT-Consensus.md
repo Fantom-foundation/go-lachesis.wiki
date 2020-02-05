@@ -1,3 +1,25 @@
+## Outline
+
+Lachesis DAG aBFT is a consensus algorithm with gauranteed finality.
+Every confirmed transaction is final, unless more than 1/3W of validators are Byzantine.
+
+Unlike PoW, round-robin PoS, coinage PoS, sync BFT, nodes don't send blocks to each other.
+Only events are being synced between nodes - blocks are calculated from events independently on each node.
+In other words, validators don't vote on a concrete state of the network, but only periodically report about
+transactions and events they observe.
+The DAG of those events allows to calculate exact final order of events (and hence transactions)
+independently on each node, having only those events.
+
+There are always not confirmed events, and confirmed events (usually events from past 2-3+ frames are all confirmed).
+For confirmed events, nodes know their exact order. Not confirmed events are only partially ordered.
+
+Unlike sync BFT (like pBFT), events in DAG aBFT do not participate in current election,
+but participate in 2-3+ previous virtual elections simultaneously. It provides with lower TTF and smaller number of created
+consensus messages (as the same event is re-used in different elections), and hence smaller consensus overhead comparing to sync BFT.
+
+Consensus results into batches of confirmed events, where each batch of events is called a block.
+Yet it doesn't mean that validators voted for those blocks, they only reported about observed events and transactions.
+
 ## Definitions
 
 ```validator``` - node which has a right to create events
