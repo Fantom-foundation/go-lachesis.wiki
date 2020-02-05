@@ -11,7 +11,7 @@ Processing of a combination of such messages
 allows to calculate the final order of transactions,
 exact on all the nodes regardless of network delays, clock drifts,
 malicious nodes and validators.
-This is done by the aBFT [consensus](abft_consensus.md) algorithm.
+This is done by the aBFT [consensus](aBFT-Consensus) algorithm.
 
 #### Event structure
 
@@ -66,17 +66,17 @@ type Event struct {
 }
 ```
 
--   event.Epoch - epoch number (see [epoch](epoch.md)). Not less than `1`.
+-   event.Epoch - epoch number (see [epoch](Epoch)). Not less than `1`.
 -   event.Seq - sequence number. Equal to self-parent’s `seq + 1`, if no self-parent, then `1`.
--   event.Frame - frame number (see [consensus](abft_consensus.md)). Not less than `1`.
--   event.IsRoot - true if event is root (see [consensus](abft_consensus.md)).
+-   event.Frame - frame number (see [consensus](aBFT-Consensus)). Not less than `1`.
+-   event.IsRoot - true if event is root (see [consensus](aBFT-Consensus)).
 -   event.Creator - ID of validator which created event.
 -   event.PrevEpochHash - hash of finalized state of previous epoch.
 -   event.Parents - list of parents (graph edges). May be empty. If `Seq > 1`,
     then first element is self-parent.
 -   event.GasPowerLeft - amount of not spent validator's gas power for each gas power window,
-    after connection of this event (see [gas_power](gas_power.md)).
--   event.GasPowerUsed - amount of spent validator's gas power in this event (see [gas_power](gas_power.md)).
+    after connection of this event (see [gas_power](Gas-Power)).
+-   event.GasPowerUsed - amount of spent validator's gas power in this event (see [gas_power](Gas-Power)).
 -   event.Lamport - Lamport time. If parents list is not empty, then `max(parent’s {Lamport time}s) + 1`
                                   , else `1`.
 -   event.ClaimedTime - UnixNano timestamp. Specified by the creator of event.

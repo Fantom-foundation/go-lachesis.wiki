@@ -28,5 +28,5 @@ relation is used in Atropos election instead of `happened-before` relation.
 
 When a fork pair gets confirmed, the validator gets a penalty.
 
-See [attack](attack.md) page for more detailed information on these and other
+See [attack](Attack) page for more detailed information on these and other
 protections related to forks.

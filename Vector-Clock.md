@@ -41,7 +41,7 @@ vector step-by-step after connection of each event.
 
 #### forklessCause calculation
 
-The definition of `forklessCause` may be found in [consensus](abft_consensus.md).
+The definition of `forklessCause` may be found in [consensus](aBFT-Consensus).
 
 To calculate the `forklessCause`, the following algorithm is used:
 
