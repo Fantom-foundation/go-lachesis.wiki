@@ -93,8 +93,8 @@ mount a DDoS attack.
 
 #### Sybil
 
-Validators are top-N (N is a network constant) participants with largest validation stakes.
-Being in top-N is expensive enough to prevent a Sybil attack.
+Validators are participants with stake >= `minimum validator stake`.
+Holding `minimum validator stake` is expensive enough to prevent a Sybil attack.
 
 #### Quantum Attacks
 
