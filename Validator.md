@@ -137,7 +137,7 @@ On node upgrade, follow the steps to prevent doublesign:
 #### How to ensure previous events are downloaded
 
 Ensure node has synced up (do any 2):
-* Launch a non-validator node first. Check that it has last block >= last block in explorer [explorer](http://explorer.fantom.network/validators).
+* Launch a non-validator node first. Check that it has last block >= last block in [explorer](http://explorer.fantom.network/blocks).
 * Launch a non-validator node first with `--exitwhensynced` flag. Wait until it has stopped.
 * Find previous event ID of your validator by greping logs. Launch a non-validator node first. Wait until it has synced up. Ensure it has received
 previous last event by greping logs. Alternatively, you may request events by ID using [API](API)
