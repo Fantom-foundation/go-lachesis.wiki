@@ -3,6 +3,8 @@
 Event is a vertex in the graph. Event has a list of links to past events (parents),
 which represent the graph edges. DAG is the structure of consensus messages.
 
+In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
+
 Each consensus message has the meaning:
 
 Event is a signed message from a validator, which states:

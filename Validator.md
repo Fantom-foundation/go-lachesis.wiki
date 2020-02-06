@@ -5,10 +5,7 @@
 Validator has exactly 1 role in DAG aBFT consensus - it creates and signs DAG vertexes (events).
 Check out [consensus algorithm](aBFT-Consensus).
 
-In DAG aBFT validators don't create blocks.
-Blocks also aren't synced between nodes, but independently calculated on each node from DAG events.
-In other words, validators don't vote for blocks, validators only create events which contain information about transactions
-and events they observe.
+In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
 
 Aside consensus algorithm, validator also may have governance roles in [SFC contract](https://github.com/Fantom-foundation/fantom-sfc).
 
