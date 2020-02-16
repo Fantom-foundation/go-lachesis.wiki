@@ -1,11 +1,12 @@
 # Lachesis API
 
-Lachesis does support web3.js API, with subtle differences,
-due to the graph structure of the ledger.
+Lachesis fully supports web3.js API. There are some subtle differences due to the graph structure of the ledger.
+The current doc describes only the differences from web3 API.
 
-Due to the support of web3.js, current doc describes only the differences from web3 API.
+For support of web3.js, please refer to web3 for details.
 
 -   web3 RPC calls reference: <https://github.com/ethereum/wiki/wiki/JSON-RPC>
+
 
 ## Differences from web3.js API
 
