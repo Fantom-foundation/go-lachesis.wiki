@@ -1,18 +1,16 @@
 ## Event
 
-Event is a vertex in the graph. Event has a list of links to past events (parents),
-which represent the graph edges. DAG is the structure of consensus messages.
+An event or an event block is a vertex in the DAG, which stores the structure of consensus messages. 
+Each event has a number of links to past events (parents). The links are the graph edges. 
 
-In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
+In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms. See [consensus](aBFT-Consensus).
 
-Each consensus message has the meaning:
+Each event is a signed consensus message by a validator sent to the network, which states that:
+`I have observed and have validated the following past events (and their parents), which are included as parents of this event. I originate the transactions list belonging to this event`.
 
-Event is a signed message from a validator, which states:
-`I have observed and validated the following past events (and their parents), which are included as parents of this event. I originate the transactions list belonging to this event`.
-Processing of a combination of such messages
-allows to calculate the final order of transactions,
-exact on all the nodes regardless of network delays, clock drifts,
-malicious nodes and validators.
+A combination of such messages are used to compute the final order of transactions, which is
+exactly the same on all the nodes, regardless of network delays, clock drifts,
+and malicious validators.
 This is done by the aBFT [consensus](aBFT-Consensus) algorithm.
 
 #### Event structure
