@@ -1,9 +1,9 @@
 ## Event
 
-An event or an event block is a vertex in the DAG, which stores the structure of consensus messages. 
+An event (or an event block) is a vertex in the DAG, which stores the structure of consensus messages. 
 Each event has a number of links to past events (parents). The links are the graph edges. 
 
-In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms. See [consensus](aBFT-Consensus).
+In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
 
 Each event is a signed consensus message by a validator sent to the network, which states that:
 `I have observed and have validated the following past events (and their parents), which are included as parents of this event. I originate the transactions list belonging to this event`.
