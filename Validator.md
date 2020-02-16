@@ -2,7 +2,7 @@
 
 ## Validator role
 
-Validator has exactly 1 role in DAG aBFT consensus - it creates and signs DAG vertexes (events).
+Validator has exactly one role in DAG aBFT Lachesis consensus - it creates and signs DAG vertices (events).
 Check out [consensus algorithm](aBFT-Consensus).
 
 In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
@@ -13,21 +13,21 @@ Aside consensus algorithm, validator also may have governance roles in [SFC cont
 
 #### Economy scores
 
-Validator's reward is weighted by 2 independent numbers: `transactions reward weight` and `base reward weight`.
-- `transactions reward weight` weights share of transaction fees which validator will receive at the end of epoch.
-- `base reward weight` weights share of base reward (newly minted coins) which validator will receive at the end of epoch.
+A validator's reward is weighted by 2 independent numbers: `transactions reward weight` and `base reward weight`.
+- `transactions reward weight`: share of transaction fees that the validator will receive at the end of epoch.
+- `base reward weight`: share of base reward (newly minted coins) that validator will receive at the end of epoch.
 
-Reward weights are calculated at the end of each epoch using formulas below:
+Reward weights are calculated at the end of each epoch using the formulas below:
 - `transactions reward weight` = (`originated fee` + `0.45` * `sent fee`) * `uptime`
 - `base reward weight` = `stake` * (`uptime` ^ 2)
 
-, where:
-- `stake` is sum of validator’s stake and delegations to validator
-- `uptime` is number of nanoseconds validator was online in the epoch (i.e. was creating events).
+where:
+- `stake` is the sum of validator’s stake and delegations to validator
+- `uptime` is the total number of nanoseconds the validator was online in the epoch (i.e. was creating events).
 It's also called `validation score`.
-- `originated fee` is total fee of transactions validator originated in the epoch ("originated" means "included into event").
+- `originated fee` is the total fees of transactions that the validator originated in the epoch ("originated" means "included into event").
 It's also called `origination score`.
-- `sent fee` is total fee of transactions validator and his delegators have created (their impact is weighted by their stake amount/delegation amount) within last 30 days.
+- `sent fee` is the total fee of transactions that the validator and his delegators have created (their impact is weighted by their stake amount/delegation amount) within the last 30 days.
 It's also called `Proof Of Importance (PoI)`
 
 A list of properties which may be concluded from formulas:
@@ -35,7 +35,7 @@ A list of properties which may be concluded from formulas:
 If we substitute estimation into `transactions reward weight` formula, then we'll get
 (`stake share` * `uptime` * `network fee per nanosecond` + `0.45` * `sent fee`) * `uptime`.
 If we also assume that `sent fee` is 0, then we'll get a formula proportional to `base reward weight`.
-- Uptime influences reward non-linearly. If validator has 50% uptime in epoch, then he'll
+- Uptime influences reward non-linearly. If a validator has 50% uptime in epoch, then he'll
 receive ~4 times less rewards in that epoch.
 - `stake` influences base reward linearly, and influences `transactions reward weight` not
 linearly because of `sent fee` influence.
@@ -44,8 +44,7 @@ which also may be seen as a discount for sent transactions.
 
 #### Rewards distribution
 
-Rewards distribution is fully controlled by SFC contract. It's worth to mention that SFC contract can be upgraded by
-governance at any time without hardfork.
+Rewards distribution is fully controlled by an SFC contract. It's worth to mention that the SFC contract can be upgraded by governance at any time without hardfork.
 
 30% of transaction fees is held by SFC contract (those funds aren't used). Remaining 70% of transaction fees are
 distributed between validators proportional to their `transactions reward weight`.
