@@ -45,9 +45,9 @@ false if fork is observed. So if A forkless causes B, and B forkless causes C, i
 mean that A forkless causes C. However, if there's no forks in the graph, then
 forklessCause is always transitive.
 
-Let forklessHappenedBefore(B,A) denote "B is forkless happened before A".
-That is, B is happened before A, and event A's subgraph contains no fork from B's creator and at least QUORUM honest validators observed event B.
-Thus, forklessCause(A,B) is equivalent to forklessHappenedBefore(B,A).
+Let ```forklessHappenedBefore(B,A)``` denote "B is forkless happened before A".
+That is, ```B``` is happened before ```A```, and event ```A's subgraph``` contains no fork from ```B's creator``` and at least QUORUM honest validators observed event ```B```.
+Thus, ```forklessCause(A,B)``` is equivalent to ```forklessHappenedBefore(B,A)```.
 
 ## Roots
 An event is called a root, if it is forkless caused by ```QUORUM``` roots of previous frame.
@@ -81,25 +81,27 @@ which either DIRECTLY vote FOR/AGAINST roots on previous frame, or
 vote FOR/AGAINST a root on a past frame
 AS MAJORITY OF observed votes from roots on previous frame.
 
-#### Roots example
+#### Example of roots
 
-The letter in event's name stands for validator's ID, it's upper case if event is root.
-First number stands for frame number, second number is event's sequence number.
+The following example shows a DAG of a network, which consists of 4 validators (Alice, Bob, Carol and Dave).
+
+The label of each vertex is in the form [validator ID][frame number].[event sequence number]. The first letter represents validator's ID. An upper case letter shows the event is a root.
+First number is frame number, and second number is event's sequence number.
+For example, vertex 'A1.01' is an root event block (upper-case A), of validator Alice (A), at frame 1 and the event's sequence number is 01.
 
 Examples of the roots logic:
-- A1.01 is a root, because it's first Alice's event.
-- a1.03 isn't a root, because although it observes 3 roots at frame 1 (A1.01, C1.01, D1.01), it's forkless caused only by 1 root ar frame 1 (A1.01).
+- A1.01 is a root, because it is Alice's first event.
+- a1.03 isn't a root, because although it observes 3 roots at frame 1 (A1.01, C1.01, D1.01), it's forkless caused only by 1 root at frame 1 (A1.01).
 - A2.04 is a root, because it's forkless caused by at least 3 roots at frame 1 (A1.01, B1.01, D1.01). It receives new frame 2.
 
 <img src="./images/roots1.png" width="600px">
 
 ## Consensus algorithm
-During connection of every root y, one iteration of the inner loop is executed.
-The procedure calculates the coloring of the graph. Each root of the graph
-may get either one of the colors {decided as candidate, decided as not a candidate}, or a special temporary state {not decided}.
-Once root has received one of the colors,
-all other nodes will calculate exactly the same color, unless more than 1/3W are Byzantine.
-This property of the coloring is the core foundation of consensus algorithm.
+During connection of every root ```y```, one iteration of the inner loop is executed.
+The procedure computes a coloring of the graph such that each root is assigned with one of the colors {decided as candidate, decided as not a candidate}, or a special temporary state {not decided}.
+Once a root is decided with one of the colors by a node, the same color is assigned to the root by 
+all other nodes, unless more than 1/3W are Byzantine.
+This is the core property of Lachesis consensus algorithm.
 
 ```go
 function decideRoots
@@ -132,13 +134,10 @@ function decideRoots
                     decidedRoots[x.validator] = x
                     break
 ```
-
-Validators are sorted by their stake amount first, and by their ID second.
-This sorting doesn't influence stakers rewards, and doesn't give any other advantage.
+In the above algorithm, voters are validators. Validators are sorted by their stake amount first, and by their ID second. This sorting doesn't influence stakers' rewards, nor give any other advantage.
 
 Atropos is chosen as a first {decided as candidate} root, where "first" uses the order above.
-
-It's important to note that Atropos may be decided when not all the roots on a frame are decided - it allows to
+It is worth noting that Atropos may be decided when not all the roots on a frame are decided - it allows to
 decide frames much earlier when there's a lot of validators, and hence reduce TTF (time to finality).
 
 ```go
@@ -153,42 +152,35 @@ function chooseAtropos
             continue
 ```
 
-Describing all the reasons why exactly the coloring will be calculated consistently and unanimously, and why
-exactly it allows us to build the aBFT consensus algorithm, is out of the scope of this doc.
-
-Yet, long story short, the following factors are involved:
-
-- If it was observed that a root has received V>=```QUORUM``` votes for one of the colors,
-it means that, for any other root on next frame, its
+Here, a brief explanation of the algorithm and the coloring is shown as follows:
+- If a root has received V>=```QUORUM``` votes for a color,
+then for any other root on next frame, its
 ```prevVoters``` (contains at least ```QUORUM``` events, from definition of root)
-will overlap with V,
-and the result of the overlapping will contain more than 1/2 of the ```prevVoters```
-(it's crucially important that ```QUORUM``` is 2/3W+1, not just 2/3W). Which means that
-ALL the roots on next frame will vote for the same color unanimously.
-- Due to the ```forklessCause``` relation, if no more than 1/3W are Byzantine,
-a malicious validator may have multiple roots on the same frame (due to forks),
-but no more than one of the roots may be voted YES.
-Algorithm assigns a color only in round >=2, so ```prevVoters``` is "filtered"
+will overlap with V, and resulting overlapping will contain more than 1/2 of the ```prevVoters```.
+It's crucial that ```QUORUM``` is 2/3W+1, not just 2/3W. The condition implies that ALL the roots on next frame will vote for the same color unanimously.
+- A malicious validator may have multiple roots on the same frame (due to forks).
+But due to the ```forklessCause``` relation and that no more than 1/3W are Byzantine, no more than one of the roots may be voted YES. The algorithm assigns a color only in round >= 2, so ```prevVoters``` will be "filtered"
 by ```forklessCause``` relation, to prevent deciding differently due to forks.
 - If a root has received at least one YES vote, then it exists in the graph.
-Moreover, non-existing events (from an offline validator) will be decided NO unanimously.
-This way, non-existing event cannot get {decided as candidate} color,
-and hence cannot become Atropos.
+Non-existing events (from an offline validator) will be decided NO unanimously.
+Thus, non-existing event cannot be assigned a {decided as candidate} color,
+and hence it cannot become Atropos.
 - Technically, the election may take forever. Practically, however, the elections end mostly in 2nd or 3rd round.
-It would be possible to add a round with pseudo-random votes every C's round,
-but it is considered as an unnecessary complexity.
+- It would be possible to add a round with pseudo-random votes every C's round,
+though it may bring unnecessary complexity.
 
 ## Atropos calculation example
 
-The following example may be launched as ```go test ./poset -run TestPosetRandomRoots -v```
+The following example can be launched by the command ```go test ./poset -run TestPosetRandomRoots -v```
 
-Network parameters in the example: 4 validators with equal stakes, maximum number of parents is 2
+Network parameters of the example: 4 validators with equal stakes, and maximum number of parents is 2.
 
 #### ASCII scheme
-The letter in event's name stands for validator's ID, it's upper case if event is root.
-First number stands for frame number, second number is event's sequence number.
 
-If you have problem with reading the ASCII scheme, you can use the "Steps" section to
+Below is an example of DAG written in ASCII format. Each event has a name starting with a letter, which stands for validator's ID. The letter is in upper case if the event is root.
+Following the first letter is a frame number and then event's sequence number.
+
+If there is a problem while reading the ASCII scheme, you can refer to the "Steps" section below, to
 determine the parents list of an event.
 ```
 A1.01    
@@ -354,8 +346,7 @@ A1.01
 
 
 #### Steps
-The log of the consensus - you may see which events were decided as Atroposes,
-with this specific events connection order.
+Example of the log produced by the consensus is given as follows. From the log, one may see the event connections, and which events were decided as Atroposes.
 ```
 Connected event {name=A1.01, parents=[], frame=1, root}
 Connected event {name=B1.01, parents=[A1.01], frame=1, root}
