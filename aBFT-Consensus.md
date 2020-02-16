@@ -1,28 +1,22 @@
 ## Outline
 
-Lachesis DAG aBFT is a consensus algorithm with gauranteed finality.
-Every confirmed transaction is final, unless more than 1/3W of validators are Byzantine.
+Lachesis is a DAG-based aBFT consensus protocol with guaranteed finality. 
+The Lachesis protocol is leaderless achieving complete asynchrony, no round robin and no proof-of-work. Every confirmed transaction is final, unless more than 1/3W of validators are Byzantine.
 
-Unlike PoW, round-robin PoS, coinage PoS, sync BFT, nodes don't send blocks to each other.
-Only events are being synced between nodes - blocks are calculated from events independently on each node.
-In other words, validators don't vote on a concrete state of the network, but only periodically report about
-transactions and events they observe.
-The DAG of those events allows to calculate exact final order of events (and hence transactions)
-independently on each node, having only those events.
+Each Lachesis node stores a local acyclic directed graph (DAG) composed of event blocks, each of which contains transactions.
+In this wiki, the terms 'event' and 'event block' are sometimes used interchangebly. The DAG capturing the happens-before relationship between the events is used to calculate an exact final order of events (and hence transactions) independently on each node.
 
-There are always not confirmed events, and confirmed events (usually events from past 2-3+ frames are all confirmed).
-For confirmed events, nodes know their exact order. Not confirmed events are only partially ordered.
+Events are divided into confirmed and unconfirmed events.
+New events are unconfirmed, whilst usually events from past 2-3+ frames are all confirmed. For confirmed events, honest nodes can compute their exact order. Uconfirmed events can only be partially ordered.
 
-Unlike sync BFT (like pBFT), events in DAG aBFT do not participate in current election,
-but participate in 2-3+ previous virtual elections simultaneously. It provides with lower TTF and smaller number of created
-consensus messages (as the same event is re-used in different elections), and hence smaller consensus overhead comparing to sync BFT.
+Consensus results into batches of confirmed events, where each batch of events is called a block. Blocks (or finalized blocks) forming the final chain are calculated from event blocks independently on each node. 
+Unlike PoW, round-robin PoS, coinage PoS and sync BFT, nodes don't send blocks to each other. Only events are being synced between nodes. Validators of the network do not vote on a concrete state of the network, but instead they periodically exchange transactions and events they observe with peers. 
 
-Consensus results into batches of confirmed events, where each batch of events is called a block.
-Yet it doesn't mean that validators voted for those blocks, they only reported about observed events and transactions.
+Unlike sync BFT (like pBFT), Lachesis do not use new events in current election, but instead they are used to vote for the events in 2-3+ previous virtual elections simultaneously. This leads to a smaller number of created consensus messages, as the same event is reused in different elections. Hence, Lachesis achieves a lower TTF and a smaller consensus overhead comparing to sync BFT.
 
 ## Definitions
 
-```validator``` - node which has a right to create events
+```validator``` - node which has a right to create new events
 
 ```Atropos``` - root which was elected as a block head
 
