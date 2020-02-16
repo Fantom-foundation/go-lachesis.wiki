@@ -177,7 +177,7 @@ Network parameters of the example: 4 validators with equal stakes, and maximum n
 
 #### ASCII scheme
 
-Below is an example of DAG written in ASCII format. Each event has a name starting with a letter, which stands for validator's ID. The letter is in upper case if the event is root.
+Below is a DAG example written in ASCII format. Each event has a name starting with a letter, which stands for validator's ID. The letter is in upper case if the event is root.
 Following the first letter is a frame number and then event's sequence number.
 
 If there is a problem while reading the ASCII scheme, you can refer to the "Steps" section below, to
@@ -504,20 +504,17 @@ Root's votes don't depend on events connection order, because
 votes are built upon root's subgraph.
 
 With a different events connection order,
-the election may be decided by partially different events,
-but the decided colors will be the same (unless more than 1/3W are Byzantine).
+the election may be decided by partially different events.
+But the decided colors will be the same (unless more than 1/3W are Byzantine).
 
 ## Blocks
-Once Atropos is decided, the new block will contain all the
-events in the subgraph of the Atropos,
-which were not in subgraphs of previous Atroposes.
+Once a new Atropos is decided, the new block will contain all the events in the subgraph of the Atropos, which were not included in the subgraphs of any previous Atroposes.
 
-The events in block are ordered by Lamport time, then by event hash.
-Ordering by Lamport time ensures that parents are ordered before childs.
+The events in a block are ordered by Lamport time, then by event's hash. Ordering by Lamport time ensures that parents are ordered before their children.
 
 Block contains only ```MaxValidatorEventsInBlock``` highest events from each validator without forks (non-cheaters).
 The reason of the constraint is to prevent potentially infinite blocks.
 
-Block contains only events with transactions, to optimize retrieval of block transactions.
+Block contains only events with transactions, in order to optimize retrieval of block transactions.
 
 <img src="./images/blocks1.png" width="700px">
