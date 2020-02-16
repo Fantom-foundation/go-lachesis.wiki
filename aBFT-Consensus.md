@@ -45,13 +45,16 @@ false if fork is observed. So if A forkless causes B, and B forkless causes C, i
 mean that A forkless causes C. However, if there's no forks in the graph, then
 forklessCause is always transitive.
 
+Let forklessHappenedBefore(B,A) denote "B is forkless happened before A".
+That is, B is happened before A, and event A's subgraph contains no fork from B's creator and at least QUORUM honest validators observed event B.
+Thus, forklessCause(A,B) is equivalent to forklessHappenedBefore(B,A).
+
 ## Roots
-Event is a root, if it is forkless caused by ```QUORUM``` roots on previous frame.
-The root starts new frame. Every event's frame cannot be less than self-parent's frame.
+An event is called a root, if it is forkless caused by ```QUORUM``` roots of previous frame.
+The root starts new frame. For every event, its frame number is no smaller than self-parent's frame number.
 The lowest possible frame number is ```1```.
 
-In more detail, the validator is free to choose
- any pair of frame/isRoot, as long as the pair qualifies the requirements:
+A validator can decide new root and frame on an event, based on the following requirements:
 ```go
 // check frame & isRoot
 function verifyRootCondition(e Event)
