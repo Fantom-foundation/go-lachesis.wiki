@@ -1,19 +1,17 @@
 ## Epochs
 
-The Lachesis's events structure isn't a monolith DAG.
-In more detail, it's a DAG which is separated into sub-DAGs,
-where each sub-DAG is called `epoch`.
+Lachesis's event structure is a DAG of events. To optimize storage and retrieval, the DAG is separated into sub-DAGs, each of them is called `epoch`. Each epoch is comprised a number of (finalized) blocks.
 
-The epoch is sealed when whichever of conditions comes first:
+Each epoch is sealed when one of the below conditions is satisfied:
 - Epoch contains  `MaxEpochBlocks` blocks (`decided frame` is synonym for a block).
-- Epoch duration >= `MaxEpochDuration`
+- Epoch lasts for a duration >= `MaxEpochDuration`
 - At least one cheater is confirmed in this block
 
-When epoch epoch gets sealed, it inner epoch indexes
-get pruned, and the new events for the sealed epochs are ignored. Each epoch is a separate DAG,
-so parents from other epochs are not allowed.
+When an epoch gets sealed, its inner epoch indexes
+get pruned, and new events of the sealed epochs are ignored. 
+Each epoch is forming a separate DAG, and thus parents from other epochs are not allowed.
 
-As a sanity check, each event includes the hash of previous epoch.
+For a sanity check, each event includes the hash of previous epoch.
 
 The lowest possible epoch number is `1`.
 
@@ -37,12 +35,13 @@ A note for experienced readers:
 ## Validators group
 
 Validators are chosen by SFC contract.
-Validator has a right to create events. Validator's total stake is a consensus weight.
-Validator's ID is a uint32 number, chosen by SFC contract.
+Each validator has the right to create events. The total stake of a validator is used as a weight in the consensus algorithm.
+A validator ID is a uint32 number, chosen by SFC contract.
 
-Validators group and their stakes are fixed for the whole epoch. When epoch
-gets sealed, the new validators group is calculated, given with validators list at the end of epoch.
+At the beginning of each epoch, validators group for the epoch are decided and their stakes 
+are fixed for the entire epoch. 
+When an epoch gets sealed, a new validators group will be calculated based on the validators list given at the end of the sealed epoch.
 
-If validator becomes a cheater, validator receives the economic penalty
-after the first block where fork was observed. Epoch is sealed in the block,
+If a validator is found as a cheater, the validator will receive an economic penalty,
+immediately after the first block observing the fork. The epoch is sealed in the block,
 so cheater is pruned from the validators group right away.
