@@ -54,17 +54,16 @@ function forklessCause(eventA, eventB)
     return counter >= {QUORUM}
 ```
 
-The secret behind this simple function is that if
-`eventA.HighestBefore[v]`&lt;=`eventB.LowestAfter[v]`, then and only then
+The main idea of the above function is that 
+`eventA.HighestBefore[v]`&lt;=`eventB.LowestAfter[v]` if and only if
 highest observed event by eventA, from the validator `v`, observes eventB.
 
-For a case when there's a fork, the calculation is more complex. The exact algorithms may be found
+When there exists a fork, the calculation will be more complex, which may be found
 in the `vector` package.
 
 #### Example of HighestBefore vector with a fork
 
-The main idea of a fork in vector clock is simple: when a fork event occurs,
-the validator virtually splits into 2 honest validators (branches).
+When a fork event occurs, the related validator virtually splits into 2 honest validators (branches).
 The full algorithms may be found in `vector` package.
 
 <img src="./images/vector_clock_fork.png" width="700px">
