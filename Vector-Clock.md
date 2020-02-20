@@ -18,7 +18,7 @@ opposite directions are required:
 
 If a validator is a cheater, then both vectors will store 
 sequences for each validator's branch and will contain more elements than the number of validators.
-The exact algorithms may be found in the `vector` package.
+The current implementation of these calculations may be found in the `vector` package.
 
 #### Example of HighestBefore vector
 
