@@ -1,41 +1,37 @@
 ## Vector clock
 
-In computer science, the "vector clock" is an algorithm to partially order events by their
-causality (by relation `happened-before`) - its purpose is similar to Lamport timestamp,
-but, unlike Lamport timestamp, vector clock is accurate
-(doesn't have `false positive errors`).
+In computer science, a "vector clock" is an algorithm that partially orders events by their
+causality (by `happened-before` relation). Its use is similar to Lamport timestamp. Unlike Lamport timestamp, vector clock is accurate and has no `false positive errors`.
 
-The `vector clock` is exactly what the name states - `vector clock`
-is a vector of sequence numbers of highest observed events from each validator.
-If there's no forks, the length of `vector clock` is always equal to the number
+A `vector clock` is a vector of sequence numbers of highest observed events from each validator.
+If there's no fork, the length of `vector clock` is always equal to the number
 of validators in current epoch.
 
-In Lachesis, however, the vector clock is used not for determining events causality, but to
-calculate `forklessCause` relation. To be able to do so, 2 vector clocks with
-opposite directions are needed at once:
+In Lachesis, the vector clock is used not only to determine event causality, but to
+compute `forklessCause` relation. In order to do this, two vector clocks with
+opposite directions are required:
 
 -   x.HighestBefore[v] is a vector of sequence numbers of
     "highest observed by `x event`" events from each `validator v`.
 -   x.LowestAfter[v] is a vector of sequence numbers of
     "lowest which observe `x event`" events from each `validator v`.
 
-If validator is a cheater, then the vectors have more complex structure, storing
-sequences for each validator's branch and having more elements than the number of validators.
+If a validator is a cheater, then both vectors will store 
+sequences for each validator's branch and will contain more elements than the number of validators.
 The exact algorithms may be found in the `vector` package.
 
 #### Example of HighestBefore vector
 
-The HighestBefore depends only on event's subgraph -
-so, once it's calculated, it doesn't change.
+The HighestBefore depends only on event's subgraph. Thus, it doesn't change once it's calculated.
 
 <img src="./images/vector_clock_highest_before.png" width="500px" >
 
 #### Example of LowestAfter vector
 
-Unlike HighestBefore, LowestAfter of a past event may
+Unlike HighestBefore vector, LowestAfter vector of a past event may
 get updated after connection of the present event.
-So, to illustrate LowestAfter, we have to show the
-vector step-by-step after connection of each event.
+As an illustration of LowestAfter, we show how LowestAfter vector is computed after
+each new connection of each event.
 
 <img src="./images/vector_clock_lowest_after.png" width="500px">
 
@@ -43,7 +39,7 @@ vector step-by-step after connection of each event.
 
 The definition of `forklessCause` may be found in [consensus](aBFT-Consensus).
 
-To calculate the `forklessCause`, the following algorithm is used:
+To calculate the `forklessCause` relation, the following algorithm is used:
 
 ```go
 function forklessCause(eventA, eventB)
