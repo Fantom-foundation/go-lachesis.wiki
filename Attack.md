@@ -2,12 +2,11 @@
 
 ## Introduction
 
-In a decentralized environment one of the key design considerations is
-the presence of adversarial attackers. This is further compounded by the
-financial nature of blockchains.
+In a decentralized environment, one of the key design challenges is
+how to deal with potential adversarial attackers. This is especially crucial for Lachesis protocol due to
+the financial applications of Lachesis blockchains.
 
-We will define common attacks and how they are circumvented as well as
-speculate on potential new attack vectors that might arise due to our
+We will describe several common attacks and how they are circumvented. We will also present possible solutions to to potential new attacks that might arise due to our
 design.
 
 ## Attack Vectors
@@ -15,39 +14,26 @@ design.
 #### Parasite Chain
 
 In a DAG-based protocol, a parasite DAG is made with a malicious
-purpose to revert the transactions history. Due to our aBFT protocol,
-the finality may be violated only if more than 1/3W nodes are Byzantine (malicious).
+purpose aiming at reverting the transactions history. Due to our 1/3-aBFT Lachesis protocol,
+the finality may be violated, only if more than 1/3W nodes are Byzantine (malicious).
 
-We suppose that less than 1/3W of the stake holders are malicious.
+Like other previous 1/3-BFT systems, our Lachesis protocol assumes that less than 1/3W of the stake holders are malicious.
 
 #### Transaction Flooding
 
-A malicious participant may run a large number of valid transactions
-from their account under their control with the purpose of overloading
-the network. In order to prevent such a case, the ledger intends to
-impose a minimal transaction fee.
+A malicious participant may run a large number of valid transactions from their account under their control with the purpose of overloading the network. In order to prevent such a case, the ledger will impose a minimal transaction fee.
 Since there is a transaction fee, it's very expensive to flood the transactions pool.
 
-There's another way to flood the network with transactions -
-emitting huge events with large number of conflicted transactions,
-as fast as possible.
-Each event consumes the certain amount of validator's gas power
-(depending on GasLimit of originated transactions),
-which limits the maximum number of transactions per second which
-may be originated by a validator.
+There's another way to flood the network with transactions - by emitting huge events with large number of conflicted transactions, as fast as possible.
+Each event consumes the certain amount of validator's gas power (depending on GasLimit of originated transactions). The gas power value will limit the maximum number of transactions per second that may be originated by a validator.
 
 #### Events Flooding
 
 A malicious validator can try to overload the network by emitting valid events as fast as possible.
-Each events consumes the certain amount of validator's gas power,
-which limits the maximum number of events per second.
+Each events consumes the certain amount of validator's gas power, which limits the maximum number of events per second.
 
 A malicious validator can try to overload the network by emitting fork events as fast as possible.
-If a fork is observed by self-parent of validator V, then validator V cannot
-include events from the cheater as parents. It limits the maximum number of
-fork events from the cheater as n (n is number of validators). Hence the total
-number of fork events in a graph is limited by `n^2`,
-in a case if all the validators are cheaters.
+If a fork is observed by self-parent of validator V, then validator V cannot include events from the cheater as parents. It limits the maximum number of fork events from the cheater as n (n is number of validators). Hence the total number of fork events in a graph is limited by `n^2`, in a case if all the validators are cheaters.
 
 In the example below, the red edges are forbidden, and green/black edges are allowed:
 <img src="./images/fork1.png">
