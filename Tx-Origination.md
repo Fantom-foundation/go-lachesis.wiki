@@ -37,7 +37,7 @@ Mainnet constants:
 This algorithm implies that Alice's transactions capacity is limited by `TxTurnNonces` / `TTF`. If Alice has to send more transactions per second, then she has to
 send them from multiple addresses.
 
-The chances of originating a conflicting transaction are reasonably low, although still possible.
+The chances of originating a conflicting transaction are reasonably low, although still possible. As an example, 3.17% of transactions were skipped up to mainnet block 68370.
 
 The clocks on different validators don't need to match, because relative local time (`now` - `tx arrival time`) is used instead of absolute time.
 
