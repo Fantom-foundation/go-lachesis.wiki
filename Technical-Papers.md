@@ -8,9 +8,9 @@ Here is a list of technical papers, published online related to Lachesis and Fan
 
 [StakeDag: Stake-based Consensus For Scalable Trustless Systems (5 July 2019)](https://arxiv.org/abs/1907.03655)
 
-[StairDag: Cross-DAG Validation For Scalable BFT Consensus (4 September 2019](https://arxiv.org/abs/1908.11810)
+[StairDag: Cross-DAG Validation For Scalable BFT Consensus (4 September 2019)](https://arxiv.org/abs/1908.11810)
 
-[The Economics of Smart Contracts (23 October 2020](https://arxiv.org/pdf/1910.11143.pdf)
+[The Economics of Smart Contracts (23 October 2019)](https://arxiv.org/pdf/1910.11143.pdf)
 
 [Fast Stochastic Peer Selection in Proof-of-Stake Protocols (12 November 2019)](1911.04629)
 
