@@ -1,57 +1,51 @@
 # p2p protocol
 
-The doc describes the p2p protocol, aimed to provide:
+The section describes a p2p protocol used in the current implementation to aim for:
 
--   low-latency events propagation
+-   low-latency event propagation
 -   fast initial download of events
 -   tolerance to fork-events
 
-Generally, this p2p protocol serves the same purpose as p2p protocols for
-exchanging blocks in Blockchain-based ledgers, but it's slightly more complex due to the graph
-structure.
+Although this p2p protocol works in the same manner like existing p2p protocols for
+exchanging blocks in Blockchain-based ledgers, it is engineered to handle the graph
+structure of Lachesis.
 
-In short, the algorithm is based on:
+The protocol's algorithm includes the following:
 
--   downloading events as a peer's prepared "chain" of event packs.
-    This method is primarily active during initial events download.
--   broadcasting (and relaying) events among peers.
-    This method is primarily active when node has already synced up.
+- Event pack: Each peer arranged event blocks into packs, which form as a "chain" of event packs. A node joining the network will download event packs from peers. Pack downloading is primarily active during initial event download.
+- Event broadcast: when a node has already downloaded all the packs from its peers in the network, the node will then exchange events with peers through broadcasting. Broadcasting (and relaying) events among peers is primarily active when node has already synced up.
 
-The algorithm is a “transport” level, it doesn’t depend on consensus algorithm,
-it just delivers events. It doesn’t matter who delivers events, 
-as long as these events are valid. So there's no need to connect
-to validator nodes on purpose.
+P2p protocol is a “transport” level in which events are delivered and exchanged by peers. This p2p doesn’t depend on consensus algorithm. It is not necessary for a node to know which peer delivers which event, as long as these events are valid and signed. Nodes of the network use the protocol to boost up event propagation and new nodes do not neccessarily connect to validator nodes to sync up.
 
 ## Intuition of event packs
 
-#### We don't need to exchange blocks
+#### We don't exchange final blocks
 
-We already divide our events by which Atroposes confirmed them.
-Each Atropos confirms a set of events, orders them, and these events may be
-written on disk in this order. These blocks are identical on all the nodes (due to aBFT).
+We found that exchanging event blocks is not efficient if doing block by block. That is because it will generate lots of requests among peers.
 
-Yet we don't use these blocks for gossiping, because they include only events with transactions.
+On consensus, event blocks are packed into (finalized) blocks (of a final chain of blocks). Each Atropos confirms a set of events, orders them and these are packed into a block. Events in a block are written on disk in this order. The blocks are ordered by the ordering of Atroposes that confirmed them. These blocks are identical on all the nodes (thanks to our aBFT Lachesis).
 
-#### We exchange special packs of events
+Yet we don't use these final blocks for gossiping, because they include only events with transactions.
 
-Instead, each node maintains a similar division of events into packs.
-Similar to block, every pack is a set of events, observed by a
+#### Packs of events
+
+Instead, each node maintains a similar division of event blocks into packs.
+Similar to (final) block, every pack is a set of event blocks, observed by a
 **set** (not by a single event, unlike block) of head events.
-Pack includes all the observed events, including cheater’s.
-We want packs to have uniform sizes, so basically we create a new pack
+Each pack includes all the observed events, including cheater’s.
+Packs are built uniformly in size, so basically we create a new pack
 (by increasing packs counter and saving current global heads),
 when the size/length of current pack is greater than N.
 
-This way, every pack may be connected when and only when
-all the previous packs are connected, we may
-run a binary search to find a lowest not downloaded peer's pack, to avoid
-downloading already connected events.
+Every pack may be connected if and only if
+all the previous packs are connected. We may
+run a binary search to find a lowest pack not downloaded from a peer, to avoid
+downloading already connected event blocks.
 
-Each peer has its owns packs division, not identical to packs of other peers.
+Each node has its owns packs division, not identical to packs of other peers.
 
-New nodes download events pack-by-pack.
-The synced up nodes get the most of the events via events broadcasting,
-and they don’t need to download packs normally.
+New nodes download events pack-by-pack from peers in the network. Once synced up, nodes can then
+send/receive new events via events broadcasting. Synced up nodes don’t need to download packs normally.
 
 #### Packs example
 
