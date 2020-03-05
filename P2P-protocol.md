@@ -57,18 +57,18 @@ send/receive new events via events broadcasting. Synced up nodes don’t need to
 
 <img src="./images/gossip2.png">
 
-#### Is peer interested in event?
+#### Is peer interested in an event?
 
 input: event ID, peer
 
-Function returns false if peer probably knows about event.
-I.e. no need to broadcast event hash (or full event, if propagation is aggressive)
+The function returns `false` if peer probably knows about event, 
+i.e. no need to broadcast the event hash (or full event, if propagation is aggressive)
 to this peer.
 
 ```go
-if Did peer send me this event ID?
+if peer sent me this event ID?
 	return false
-if Did I send event ID to this peer?
+if I sent event ID to this peer?
 	return false
 return (event's epoch == peer.progress.Epoch OR
 	    event's epoch == peer.progress.Epoch+1)
@@ -80,11 +80,11 @@ return (event's epoch == peer.progress.Epoch OR
 
 <img src="./images/gossip3.png">
 
-#### Is Pack Known?
+#### Is pack known?
 
 input: packInfo, events DB
 
-The function returns true if pack is already downloaded on this node.
+The function returns `true` if pack is already downloaded on this node.
 
 ```go
 if I have connected all the events from {packInfo.Heads}
@@ -97,8 +97,8 @@ else
 
 #### Ordering of events in pack
 
-Events in packs must be partially ordered by Lamport time.
-This way, events may be connected in order in which they are listed in pack.
+Event blocks in packs are partially ordered by Lamport time.
+Events may be connected in the order, in which they are listed in pack.
 Event ID starts with `epoch`:`lamport time`,
 so the sorting is done on DB side, because DB sorts records lexicographically (by key).
 
@@ -108,7 +108,7 @@ input: e (event)
 
 ```go
 packInfos[Last pack height].numOfEvents += 1
-for each parent from e.parents
+for each parent in e.parents
 	if parent in {Global heads}
 		{Global heads}.erase(parent)
 {Global heads}.insert(e)
