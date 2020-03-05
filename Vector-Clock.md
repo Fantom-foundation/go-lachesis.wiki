@@ -55,7 +55,7 @@ function forklessCause(eventA, eventB)
 ```
 
 The main idea of the above function is that 
-`eventA.HighestBefore[v]`&lt;=`eventB.LowestAfter[v]` if and only if
+`eventB.LowestAfter[v]`<=`eventA.HighestBefore[v]` if and only if
 highest observed event by eventA, from the validator `v`, observes eventB.
 
 When there exists a fork, the calculation will be more complex, which may be found
