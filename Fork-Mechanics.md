@@ -4,19 +4,18 @@ Fork pair is a pair of fork events {a, b}, such that:
 
     a != b AND a.Seq == b.Seq && a.Epoch == b.Epoch && a.Creator == b.Creator
 
-The creator of a fork pair is called `cheater`.
-Cheater is always a Byzantine node, but not vice versa.
+The creator of a fork pair is called `cheater`. In other words, cheater is a Byzantine participant.
 
-Simply said, the fork is created when validator doesn't use his last event as self-parent.
+Simply said, the fork event is created when validator doesn't use his last event as self-parent.
 
 #### No "longest chain rule"
 
-Unlike blockchains (especially with consensuses like PoW, round-robin PoS or coinage-based PoS),
+Unlike blockchains (with consensuses like PoW, round-robin PoS or coinage-based PoS),
 Lachesis stores and connects all the fork events,
-because they are valid events, which contain information
+because they are valid BFT consensus messages, which contain information
 about misbehaving. When a fork event is connected,
 Lachesis node doesn't "choose" only one "branch", it continues to
-normally store and process the whole graph.
+normally store and process the whole graph of BFT consensus messages.
 
 The Lachesis consensus will result into the exact same blocks regardless of fork events,
 unless more than 1/3W are Byzantine.

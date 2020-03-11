@@ -6,7 +6,7 @@ Transaction is called `originated` when it's included into an event block, check
 #### Conflicting transactions
 
 Unlike conventional blockchains, nodes in Lachesis don't create nor exchange blocks (of the final chain) directly. Instead, transactions are packed into blocks independently based on calculation from events.
-When a transaction is being originated (created), the validator doesn't yet know exactly the final order which this transaction and some of its previous transactions will be assigned. The final order will be determined by Lachesis consensus engine.
+When a transaction is being originated (included), the validator doesn't yet know exactly the final order which this transaction and some of its previous transactions will be assigned. The final order will be determined by Lachesis consensus engine.
 
 Due to the nature of asynchrony, some originated transactions may fail some checks after they are confirmed, for example, if they conflicted with other transactions from the same sender, or because of occupying tx nonce or insufficient fund for `fee+value`.
 If a confirmed transaction is failed, then transaction is called `skipped`. 
@@ -18,7 +18,7 @@ Alice is a transaction (tx) sender, Bob is a validator (originator).
 
 - Alice sends her transaction into transaction pool (txpool), exactly as she would do it in the `eth62` protocol. The transaction is propagated to all the nodes within period << `TxTurnPeriod`. Practically, tx is propagated within ~300ms.
 - When Bob receives the transaction from his txpool, he memorizes the time when he received the transaction as `tx arrival time`.
-- Since tx is within Bob's txpool, then tx has already passed the checks within txpool. It means that tx may be executed correctly on top of last finalized block (known by Bob). It is worth noting that Alice's tx will get confirmed after 2-3+ blocks.
+  - Since tx is within Bob's txpool, then tx has already passed the checks within txpool. It means that tx may be executed correctly on top of last finalized block (known by Bob). It is worth noting that tx will get confirmed not in a next block after a "last finalized block", but not less than after 2 blocks (it's not guaranteed when it'll be confirmed due to asynchrony).
 - Bob calculates transaction's `turn hash` = sha3(`Alice's address`, `tx.nonce`/`TxTurnNonces`, `current epoch number`)
 - Bob calculates a deterministic (weighted by stake) permutation of validators against `turn hash`. The permutation defines the order, in which validators are assigned to originate this tx.
 - Bob calculates his `turn index` = ((`now` - `tx arrival time`) / `TxTurnPeriod`) % `number of validators`

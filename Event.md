@@ -87,7 +87,7 @@ type Event struct {
 -   event.TxHash - Merkle tree root of event transactions.
 -   event.Transactions - list of originated transactions.
 -   event.Sig - ECDSA256 secp256k1 validator's signature in the R/S/V format (65 bytes).
-    Verified via PubKey recovering, hashing and matching with `event.Creator`.
+    Verified via PubKey recovering, hashing and matching with a creator's address.
 
 #### Graph example
 

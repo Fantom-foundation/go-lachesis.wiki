@@ -20,7 +20,7 @@ Unlike sync BFT (like pBFT), Lachesis do not use new events in current election,
 
 ```Atropos``` - root which was elected as a block head
 
-```decided frame``` -  frame, which has decided all its roots. In other words, it’s a frame which has decided its Atropos
+```decided frame``` -  frame, which has decided its Atropos. In other words, it’s a frame which was translated into a block of final blockchain.
 
 ```subgraph of event A``` - graph which contains events which ```A``` observes.
 In other words, it's a graph which contains only ```event A``` and ```A's ancestors```.
