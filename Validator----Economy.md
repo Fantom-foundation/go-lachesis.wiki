@@ -1,5 +1,7 @@
 # Validator - Economy
 
+In this wiki, we may use `event` and `event block` interchangeably. Do not confuse `event block` and `block` - those are different terms.
+
 ## Economy scores
 
 A validator's reward is weighted by 2 independent numbers: `transactions reward weight` and `base reward weight`.
