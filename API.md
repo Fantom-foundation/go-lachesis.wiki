@@ -27,10 +27,10 @@ Retrieval of pending blocks isn't supported, because Lachesis doesn't have this 
 * "receiptsRoot" is always 0
 * "timestampNano" additional field, returns block's consensus time in UnixNano
 
-Transactions Receipt fields
+####Transactions Receipt fields
 * "logsBloom" is always 0 (Lachesis uses the DB index for efficient logs search, instead of Bloom filters)
 
-Not supported namespaces
+####Not supported namespaces
 * shh
 * db
 * bzz
