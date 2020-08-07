@@ -378,7 +378,7 @@ Returns:
 
 ### Debug API
 
-#### debug_ttfReport
+#### debug_blocksTTF
 
 TtfReport for a range of blocks.
 
