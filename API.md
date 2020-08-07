@@ -257,7 +257,7 @@ Object - staker information for verbosity level 1:
 Addition fields for verbosity level 2:
 * baseRewardWeight: Int
 * claimedRewards: Int
-* delegatorsClaimedRewards: Int
+* delegationsClaimedRewards: Int
 * downtime: Int
 * missedBlocks: Int
 * originationScore: Int
@@ -294,9 +294,9 @@ For verbosity 0 - list of stakers id:
 For verbosity 1 and 2 - list of stakers objects like sfc_getStaker return data:
 * [{<staker 1 data>}, {<staker 2 data>}, ...]
 
-#### sfc_getDelegatorsOf
+#### sfc_getDelegationsOf
 
-return list of delegators for staker.
+return list of delegations of a staker.
 
 Parameters:
 * Int - staker id
@@ -304,7 +304,7 @@ Parameters:
 
 Returns:
 
-List of delegators information.
+List of delegations information.
 If verbosity level is 0, then include only addresses. If >= 1, then include base fields. If >= 2, then include metrics.
 
 Base fields:
@@ -319,24 +319,38 @@ Base fields:
 Metrics fields:
 * claimedRewards: Int
 
-#### sfc_getDelegator
+#### sfc_getDelegation
 
-returns SFC delegator info.
+returns SFC delegation info.
 
 Parameters:
-* String - delegator address (hex)
+* String - delegation address (hex)
+* Int - staker ID
 * Int - verbosity level (1-2)
 
 Returns:
 
-If verbosity level is 1, then include base fields. If >= 2, then include metrics. See sfc_getDelegatorsOf.
+If verbosity level is 1, then include base fields. If >= 2, then include metrics.
 
-#### sfc_getDelegatorClaimedRewards
+#### sfc_getDelegationsByAddress
 
-returns sum of claimed rewards in past, by this delegator.
+returns SFC delegations of a delegator
 
 Parameters:
-* String - delegator address (hex)
+* String - delegation address (hex)
+* Int - verbosity level (1-2)
+
+Returns:
+
+If verbosity level is 1, then include base fields. If >= 2, then include metrics.
+
+#### sfc_getDelegationClaimedRewards
+
+returns sum of claimed rewards in past, by this delegation.
+
+Parameters:
+* String - delegation address (hex)
+* Int - staker ID
 
 Returns:
 * Int - delagator claimed rewards.
@@ -351,9 +365,9 @@ Parameters:
 Returns:
 * Int - staker claimed rewards.
 
-#### sfc_getStakerDelegatorsClaimedRewards
+#### sfc_getStakerDelegationsClaimedRewards
 
-returns sum of claimed rewards in past, by all delegators of this staker.
+returns sum of claimed rewards in past, by all delegations of this staker.
 
 Parameters:
 * Int - staker ID
