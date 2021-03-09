@@ -67,5 +67,5 @@ Block isn't confirmed by events of this frame, but by events from future frames 
 Every event participates in virtual elections from 2+ previous frames (typically 2 or 3, but it's not limited above).
 It's justifies why number 4 was chosen - typically virtual election doesn't take more than 4 frames.
 
-If validator has downtime >= 24 hours (but not less than 1000 blocks), then he's permanently pruned from validators list.
+If validator has downtime >= 72 hours (but not less than 1000 blocks), then he's permanently pruned from validators list.
 In this case, validator and delegators have to withdraw their stake via SFC contract using the withdrawal procedure.
